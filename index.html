@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voices of the Mahabharata – Devayānī</title>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+        /* ── PALETTE: Ancient Manuscript · Jade · Teal · Antique Gold ── */
+        :root {
+            --ink:       #05100E;   /* deep ink black */
+            --deep-teal: #0A2420;   /* dark teal ground */
+            --jade:      #1B5E50;   /* jade green */
+            --teal:      #00796B;   /* teal accent */
+            --aqua:      #26C6A2;   /* bright aqua highlight */
+            --antique:   #C8A95A;   /* antique gold */
+            --gold:      #E8C86A;   /* warm gold */
+            --ivory:     #F4EDD8;   /* aged ivory text */
+            --cream:     #EDE0C4;   /* parchment cream */
+            --rust:      #8B3A1A;   /* deep rust accent */
+            --copper:    #B5651D;   /* copper detail */
+            --muted:     rgba(244,237,216,0.55);
+            --border:    rgba(200,169,90,0.28);
+            --glow:      rgba(38,198,162,0.15);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--ink);
+            color: var(--ivory);
+            overflow-x: hidden;
+        }
+
+        /* ── MANUSCRIPT GRID TEXTURE ── */
+        body::before {
+            content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+            background:
+                radial-gradient(ellipse at 15% 25%, rgba(0,121,107,0.12), transparent 45%),
+                radial-gradient(ellipse at 85% 75%, rgba(27,94,80,0.15), transparent 45%),
+                radial-gradient(ellipse at 50% 50%, rgba(200,169,90,0.04), transparent 60%);
+        }
+        body::after {
+            content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.018;
+            background-image:
+                linear-gradient(rgba(200,169,90,1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200,169,90,1) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* ── HERO ── */
+        .hero-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(180deg, rgba(5,16,14,0.2) 0%, rgba(5,16,14,0.65) 70%, rgba(5,16,14,1) 100%),
+                radial-gradient(ellipse at 40% 30%, rgba(0,121,107,0.35), transparent 55%),
+                radial-gradient(ellipse at 75% 70%, rgba(27,94,80,0.25), transparent 50%),
+                linear-gradient(135deg, #051410 0%, #0A2420 60%, #051410 100%);
+        }
+
+        /* Corner ornaments */
+        .hero-section::before {
+            content:""; position:absolute; top:20px; left:20px;
+            width:100px; height:100px; pointer-events:none; z-index:3;
+            border-top:2px solid rgba(200,169,90,0.4);
+            border-left:2px solid rgba(200,169,90,0.4);
+        }
+        .hero-section::after {
+            content:""; position:absolute; bottom:20px; right:20px;
+            width:100px; height:100px; pointer-events:none; z-index:3;
+            border-bottom:2px solid rgba(200,169,90,0.4);
+            border-right:2px solid rgba(200,169,90,0.4);
+        }
+
+        /* Animated teal rings */
+        .hero-ring {
+            position:absolute; border-radius:50%;
+            top:50%; left:50%; transform:translate(-50%,-50%);
+            pointer-events:none;
+        }
+        .hero-ring:nth-child(1) { width:420px; height:420px; border:1px solid rgba(38,198,162,0.1); animation:ringPulse 5s ease-in-out infinite; }
+        .hero-ring:nth-child(2) { width:680px; height:680px; border:1px solid rgba(200,169,90,0.08); animation:ringPulse 5s 1.7s ease-in-out infinite; }
+        .hero-ring:nth-child(3) { width:940px; height:940px; border:1px solid rgba(38,198,162,0.05); animation:ringPulse 5s 3.4s ease-in-out infinite; }
+        @keyframes ringPulse { 0%,100%{opacity:0.2} 50%{opacity:1} }
+
+        /* Floating lotuses */
+        .petal { position:absolute; font-size:1.1rem; opacity:0; animation:petalFall linear infinite; pointer-events:none; }
+        @keyframes petalFall {
+            0%{opacity:0;transform:translateY(-10px) rotate(0deg)}
+            10%{opacity:0.5}
+            90%{opacity:0.2}
+            100%{opacity:0;transform:translateY(100vh) rotate(360deg)}
+        }
+
+        .hero-content {
+            display:flex; flex-direction:column; justify-content:center; align-items:center;
+            text-align:center; padding:120px 40px 60px; position:relative; z-index:2;
+        }
+        .hero-eyebrow {
+            font-family:'Outfit',sans-serif; font-size:.7rem;
+            letter-spacing:6px; text-transform:uppercase; color:var(--aqua);
+            margin-bottom:24px; display:flex; align-items:center; gap:16px;
+            animation:fadeDown .8s ease both;
+        }
+        .hero-eyebrow::before, .hero-eyebrow::after {
+            content:""; width:40px; height:1px;
+            background:linear-gradient(90deg,transparent,var(--aqua)); opacity:.5;
+        }
+        .hero-eyebrow::after { background:linear-gradient(90deg,var(--aqua),transparent); }
+        @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+        .hero-name {
+            font-family:'IM Fell English',serif;
+            font-size:clamp(3.5rem,8vw,7.5rem);
+            font-weight:400; line-height:1.0; letter-spacing:4px;
+            background:linear-gradient(160deg, var(--ivory) 0%, var(--gold) 35%, var(--aqua) 55%, var(--ivory) 80%);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            animation:fadeDown .8s 0.2s ease both;
+        }
+        .hero-diacritic {
+            font-family:'Tenor Sans',sans-serif;
+            font-size:clamp(.9rem,1.8vw,1.2rem); letter-spacing:7px;
+            color:var(--antique); opacity:.75; margin-top:10px; text-transform:uppercase;
+            animation:fadeDown .8s 0.35s ease both;
+        }
+        .hero-tagline {
+            font-family:'IM Fell English',serif; font-style:italic;
+            font-size:clamp(1rem,2vw,1.4rem);
+            color:rgba(244,237,216,0.6); margin-top:28px; max-width:560px; line-height:1.8;
+            animation:fadeDown .8s 0.5s ease both;
+        }
+        .hero-pills {
+            display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+            margin-top:32px; animation:fadeDown .8s 0.65s ease both;
+        }
+        .pill {
+            font-family:'Outfit',sans-serif; font-size:.68rem; letter-spacing:2.5px; text-transform:uppercase;
+            padding:7px 18px; border-radius:0;
+            border:1px solid rgba(38,198,162,0.3); background:rgba(38,198,162,0.06);
+            color:var(--aqua); transition:all .3s; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+        }
+        .pill:hover { background:rgba(38,198,162,0.14); border-color:var(--aqua); }
+        .hero-scroll {
+            margin-top:50px; color:rgba(244,237,216,0.3); font-family:'Outfit',sans-serif;
+            font-size:.7rem; letter-spacing:3px; text-transform:uppercase;
+            animation:bounceY 2s infinite, fadeDown .8s .8s ease both;
+            display:flex; flex-direction:column; align-items:center; gap:6px;
+        }
+        @keyframes bounceY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+        /* ── NAV ── */
+        nav {
+            position:sticky; top:0; z-index:100;
+            background:rgba(5,16,14,0.96); backdrop-filter:blur(20px);
+            border-bottom:1px solid rgba(200,169,90,0.2);
+            display:flex; justify-content:center; gap:4px;
+            padding:12px 20px; flex-wrap:wrap;
+        }
+        nav a {
+            font-family:'Outfit',sans-serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+            color:rgba(244,237,216,0.45); text-decoration:none;
+            padding:6px 14px; border:1px solid transparent; transition:all .3s;
+            clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+        }
+        nav a:hover { color:var(--gold); border-color:rgba(200,169,90,0.4); background:rgba(200,169,90,0.06); }
+
+        /* ── MAIN ── */
+        main { position:relative; z-index:1; }
+        .wrap { padding:90px 8%; max-width:1120px; margin:auto; }
+
+        /* ── SECTION LABELS ── */
+        .sec-tag {
+            font-family:'Outfit',sans-serif; font-size:.65rem;
+            letter-spacing:4px; text-transform:uppercase; color:var(--aqua);
+            margin-bottom:8px; display:block;
+        }
+        .sec-title {
+            font-family:'IM Fell English',serif; font-size:clamp(1.8rem,3.5vw,2.8rem);
+            font-weight:400; color:var(--ivory); margin-bottom:10px; line-height:1.2;
+        }
+        .sec-rule {
+            height:1px; width:80px; margin-bottom:40px;
+            background:linear-gradient(90deg,var(--teal),var(--antique),transparent);
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background:linear-gradient(135deg,rgba(0,121,107,0.07),rgba(27,94,80,0.04));
+            border:1px solid var(--border); border-radius:0;
+            padding:34px 40px; margin-bottom:28px; position:relative; overflow:hidden;
+            transition:border-color .4s, transform .4s, box-shadow .4s;
+            /* manuscript corner cuts */
+            clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+        }
+        .card::before {
+            content:""; position:absolute; top:0; left:0; width:100%; height:2px;
+            background:linear-gradient(90deg,var(--teal),var(--antique),transparent); opacity:.6;
+        }
+        /* decorative corner triangle */
+        .card::after {
+            content:""; position:absolute; top:0; right:0;
+            border-style:solid; border-width:0 24px 24px 0;
+            border-color:transparent rgba(200,169,90,0.25) transparent transparent;
+        }
+        .card:hover { border-color:rgba(200,169,90,0.5); transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,121,107,0.15); }
+        .card p { font-size:1.06rem; line-height:2.0; color:rgba(244,237,216,0.78); }
+        em.hl { color:var(--gold); font-style:normal; font-weight:600; }
+        em.teal { color:var(--aqua); font-style:normal; font-weight:500; }
+
+        /* ── TICKER ── */
+        .ticker-wrap {
+            overflow:hidden; position:relative;
+            background:rgba(0,121,107,0.07);
+            border-top:1px solid rgba(200,169,90,0.2);
+            border-bottom:1px solid rgba(200,169,90,0.2);
+            padding:13px 0; margin:30px 0;
+        }
+        .ticker-label {
+            position:absolute; left:0; top:0; bottom:0;
+            background:linear-gradient(135deg,var(--jade),var(--teal));
+            font-family:'Outfit',sans-serif; font-size:.65rem;
+            letter-spacing:2.5px; text-transform:uppercase; color:var(--ivory);
+            padding:0 18px; display:flex; align-items:center; z-index:5;
+        }
+        .ticker-track {
+            display:flex; gap:60px; padding-left:160px;
+            animation:ticker 38s linear infinite; white-space:nowrap;
+        }
+        .ticker-track:hover { animation-play-state:paused; }
+        @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+        .ticker-item { color:var(--cream); font-family:'IM Fell English',serif; font-style:italic; font-size:1rem; }
+        .ticker-item::before { content:"◆ "; color:var(--antique); font-style:normal; }
+
+        /* ── STORY ARC ── */
+        .story-arc { position:relative; padding:10px 0 10px 60px; margin-bottom:20px; }
+        .story-arc::before {
+            content:""; position:absolute; left:20px; top:0; bottom:0; width:1px;
+            background:linear-gradient(180deg,transparent,var(--teal),var(--antique),var(--teal),transparent);
+        }
+        .arc-node { position:relative; margin-bottom:44px; }
+        .arc-dot {
+            position:absolute; left:-48px; top:4px;
+            width:22px; height:22px; border-radius:0; /* square dots — manuscript feel */
+            background:linear-gradient(135deg,var(--jade),var(--teal));
+            border:2px solid var(--ink); z-index:1;
+            box-shadow:0 0 14px rgba(38,198,162,0.4);
+            display:flex; align-items:center; justify-content:center; font-size:.65rem;
+            clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%); /* diamond */
+        }
+        .arc-content {
+            background:linear-gradient(135deg,rgba(0,121,107,0.09),rgba(5,16,14,0.7));
+            border:1px solid rgba(200,169,90,0.15); padding:22px 26px; transition:border-color .3s;
+            clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+        }
+        .arc-content:hover { border-color:rgba(200,169,90,0.4); }
+        .arc-chapter { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--aqua); margin-bottom:6px; }
+        .arc-title { font-family:'IM Fell English',serif; font-size:1.2rem; color:var(--ivory); margin-bottom:8px; }
+        .arc-body { font-size:.95rem; line-height:1.75; color:rgba(244,237,216,0.65); }
+
+        /* ── KACHA DRAMA ── */
+        .kacha-drama { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:28px; }
+        .drama-panel { padding:30px 26px; position:relative; overflow:hidden; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+        .drama-panel.love { background:linear-gradient(160deg,rgba(0,121,107,0.14),rgba(5,16,14,0.8)); border:1px solid rgba(38,198,162,0.3); }
+        .drama-panel.rejection { background:linear-gradient(160deg,rgba(139,58,26,0.12),rgba(5,16,14,0.8)); border:1px solid rgba(181,101,29,0.3); }
+        .drama-icon { font-size:2.4rem; margin-bottom:14px; display:block; }
+        .drama-label { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+        .drama-panel.love .drama-label { color:var(--aqua); }
+        .drama-panel.rejection .drama-label { color:var(--copper); }
+        .drama-title { font-family:'IM Fell English',serif; font-size:1.15rem; color:var(--ivory); margin-bottom:10px; }
+        .drama-body { font-size:.92rem; line-height:1.75; color:rgba(244,237,216,0.65); }
+        .drama-curse { margin-top:14px; padding-top:12px; border-top:1px solid rgba(200,169,90,0.2); font-style:italic; font-size:.88rem; }
+        .drama-panel.love .drama-curse { color:var(--aqua); }
+        .drama-panel.rejection .drama-curse { color:var(--copper); }
+
+        /* ── CHARACTER DUALITY ── */
+        .duality-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-bottom:28px; }
+        .duality-card { padding:28px 22px; text-align:center; transition:transform .3s, box-shadow .3s; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+        .duality-card.strength { background:linear-gradient(160deg,rgba(0,121,107,0.1),rgba(5,16,14,0.8)); border:1px solid rgba(38,198,162,0.22); }
+        .duality-card.weakness { background:linear-gradient(160deg,rgba(139,58,26,0.1),rgba(5,16,14,0.8)); border:1px solid rgba(181,101,29,0.22); }
+        .duality-card:hover { transform:translateY(-6px); box-shadow:0 12px 36px rgba(0,0,0,0.4); }
+        .dual-icon { font-size:2.1rem; margin-bottom:12px; display:block; }
+        .dual-name { font-family:'IM Fell English',serif; font-size:1.1rem; margin-bottom:8px; }
+        .duality-card.strength .dual-name { color:var(--aqua); }
+        .duality-card.weakness .dual-name { color:var(--copper); }
+        .dual-desc { font-size:.86rem; color:rgba(244,237,216,0.55); line-height:1.6; }
+
+        /* ── RELATIONSHIPS ── */
+        .rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-bottom:28px; }
+        .rel-card {
+            background:linear-gradient(160deg,rgba(200,169,90,0.06),rgba(5,16,14,0.8));
+            border:1px solid var(--border); padding:28px 20px; text-align:center; transition:transform .3s;
+            clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+        }
+        .rel-card:hover { transform:translateY(-5px); }
+        .rel-emoji { font-size:2.5rem; margin-bottom:10px; display:block; }
+        .rel-name { font-family:'IM Fell English',serif; font-size:1.05rem; color:var(--gold); margin-bottom:4px; }
+        .rel-role { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--teal); margin-bottom:10px; }
+        .rel-bond { font-size:.88rem; color:rgba(244,237,216,0.58); line-height:1.55; }
+
+        /* ── CONSEQUENCES CASCADE ── */
+        .cascade { display:flex; flex-direction:column; gap:0; margin-bottom:28px; }
+        .cascade-step { display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:start; }
+        .cascade-connector { display:flex; flex-direction:column; align-items:center; gap:0; }
+        .cascade-ball {
+            width:40px; height:40px; flex-shrink:0;
+            background:linear-gradient(135deg,var(--jade),var(--teal));
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem; box-shadow:0 0 16px rgba(38,198,162,0.3);
+            clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%); /* diamond */
+        }
+        .cascade-line { width:1px; flex:1; min-height:30px; background:linear-gradient(180deg,var(--teal),transparent); margin:4px 0; }
+        .cascade-body {
+            background:linear-gradient(135deg,rgba(0,121,107,0.08),rgba(5,16,14,0.7));
+            border:1px solid rgba(200,169,90,0.15); padding:18px 22px; margin-bottom:8px;
+            clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+            transition:border-color .3s;
+        }
+        .cascade-body:hover { border-color:rgba(200,169,90,0.35); }
+        .cas-tag { font-family:'Outfit',sans-serif; font-size:.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--aqua); margin-bottom:5px; }
+        .cas-title { font-family:'IM Fell English',serif; font-size:1rem; color:var(--ivory); margin-bottom:6px; }
+        .cas-body { font-size:.9rem; line-height:1.7; color:rgba(244,237,216,0.62); }
+
+        /* ── LINEAGE ── */
+        .lineage { display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:center; margin-bottom:28px; }
+        .lineage-branch { padding:28px; text-align:center; }
+        .lin-left { background:linear-gradient(135deg,rgba(0,121,107,0.12),rgba(5,16,14,0.8)); border:1px solid rgba(38,198,162,0.25); clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%); }
+        .lin-right { background:linear-gradient(135deg,rgba(200,169,90,0.1),rgba(5,16,14,0.8)); border:1px solid rgba(200,169,90,0.25); clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px); }
+        .lin-icon { font-size:2.8rem; margin-bottom:12px; display:block; }
+        .lin-name { font-family:'IM Fell English',serif; font-size:1.2rem; margin-bottom:4px; }
+        .lin-left .lin-name { color:var(--aqua); }
+        .lin-right .lin-name { color:var(--gold); }
+        .lin-dynasty { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+        .lin-left .lin-dynasty { color:var(--teal); }
+        .lin-right .lin-dynasty { color:var(--antique); }
+        .lin-desc { font-size:.88rem; color:rgba(244,237,216,0.6); line-height:1.6; }
+        .lineage-center { text-align:center; font-family:'IM Fell English',serif; font-size:1rem; color:var(--gold); opacity:.65; }
+        .lin-mother { font-size:2rem; display:block; margin-bottom:6px; }
+
+        /* ── MODERN PARALLELS ── */
+        .par-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-bottom:28px; }
+        .par-card {
+            background:linear-gradient(160deg,rgba(5,16,14,0.9),rgba(0,121,107,0.07));
+            border:1px solid rgba(200,169,90,0.18); padding:26px 22px;
+            display:flex; flex-direction:column; gap:10px; transition:transform .3s;
+            clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+        }
+        .par-card:hover { transform:translateY(-5px); }
+        .par-then { font-family:'IM Fell English',serif; font-style:italic; color:var(--ivory); font-size:1rem; line-height:1.5; }
+        .par-arrow { color:var(--antique); font-size:1.1rem; text-align:center; }
+        .par-now { color:var(--aqua); font-size:.92rem; line-height:1.5; }
+        .par-lesson { font-size:.84rem; color:rgba(244,237,216,0.5); line-height:1.6; padding-top:10px; border-top:1px solid rgba(200,169,90,0.1); }
+
+        /* ── QUOTES GALLERY ── */
+        .q-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:28px; }
+        .q-card {
+            padding:32px 24px; position:relative; overflow:hidden;
+            min-height:175px; display:flex; flex-direction:column; justify-content:center;
+            transition:transform .3s, box-shadow .3s;
+            clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+        }
+        .q-card:hover { transform:translateY(-5px); box-shadow:0 14px 44px rgba(0,0,0,0.5); }
+        .q-card:nth-child(1) { background:linear-gradient(135deg,#051c18,#0e3d30); border:1px solid #00796B; }
+        .q-card:nth-child(2) { background:linear-gradient(135deg,#100a00,#2a1c00); border:1px solid #C8A95A; }
+        .q-card:nth-child(3) { background:linear-gradient(135deg,#05100E,#1B5E50); border:1px solid #26C6A2; }
+        .q-card:nth-child(4) { background:linear-gradient(135deg,#0f0800,#2e1c00); border:1px solid #B5651D; }
+        .q-card:nth-child(5) { background:linear-gradient(135deg,#051410,#0a2820); border:1px solid #E8C86A; }
+        .q-card:nth-child(6) { background:linear-gradient(135deg,#08100a,#142018); border:1px solid #00796B; }
+        .q-card::before { content:"\201C"; position:absolute; top:-15px; left:10px; font-size:7rem; color:rgba(255,255,255,0.03); font-family:Georgia,serif; }
+        .q-text { font-family:'IM Fell English',serif; font-size:1rem; font-style:italic; line-height:1.7; z-index:1; }
+        .q-attr { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:2px; text-transform:uppercase; margin-top:14px; opacity:.5; z-index:1; color:var(--antique); }
+
+        /* ── PULL QUOTE ── */
+        .pull-quote {
+            text-align:center; padding:60px;
+            background:linear-gradient(135deg,rgba(0,121,107,0.1),rgba(200,169,90,0.06));
+            border:1px solid rgba(200,169,90,0.25); margin:40px 0; position:relative; overflow:hidden;
+            clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
+        }
+        .pull-quote::before { content:"\201C"; position:absolute; top:-20px; left:20px; font-size:12rem; color:rgba(0,121,107,0.06); font-family:Georgia,serif; }
+        /* decorative corner cuts on pull quote */
+        .pull-quote::after { content:""; position:absolute; top:0; right:0; border-style:solid; border-width:0 32px 32px 0; border-color:transparent rgba(200,169,90,0.2) transparent transparent; }
+        .pull-quote blockquote { font-family:'IM Fell English',serif; font-size:clamp(1.1rem,2.5vw,1.6rem); color:var(--ivory); line-height:1.8; font-style:italic; position:relative; z-index:1; }
+        .pull-quote cite { display:block; margin-top:18px; font-family:'Outfit',sans-serif; font-size:.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--aqua); }
+
+        /* ── INSTAGRAM ── */
+        .insta-section {
+            background:linear-gradient(135deg,rgba(0,121,107,0.08),rgba(27,94,80,0.05));
+            border:1px solid var(--border); padding:44px 40px; margin-bottom:28px;
+            clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+        }
+        .insta-header { display:flex; align-items:center; gap:16px; margin-bottom:30px; }
+        .insta-logo {
+            width:50px; height:50px;
+            background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.5rem; flex-shrink:0;
+            clip-path:polygon(10% 0%,90% 0%,100% 10%,100% 90%,90% 100%,10% 100%,0% 90%,0% 10%);
+        }
+        .insta-handle-wrap { flex:1; }
+        .insta-handle { font-family:'Outfit',sans-serif; font-size:1rem; font-weight:600; color:var(--ivory); margin-bottom:2px; }
+        .insta-handle span { color:var(--aqua); }
+        .insta-desc { font-size:.8rem; color:rgba(244,237,216,0.48); }
+        .insta-btn {
+            display:inline-flex; align-items:center; gap:8px;
+            background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+            color:#fff; text-decoration:none; padding:10px 24px;
+            font-family:'Outfit',sans-serif; font-size:.75rem; font-weight:600; letter-spacing:1px;
+            transition:transform .3s, box-shadow .3s; flex-shrink:0;
+            clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+        }
+        .insta-btn:hover { transform:scale(1.04); box-shadow:0 8px 24px rgba(253,29,29,0.3); }
+        .insta-posts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:24px; }
+        .insta-post { aspect-ratio:1; position:relative; overflow:hidden; cursor:pointer; border:1px solid rgba(200,169,90,0.1); }
+        .insta-post-bg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; transition:transform .4s; }
+        .insta-post:hover .insta-post-bg { transform:scale(1.08); }
+        .insta-post-overlay { position:absolute; inset:0; background:rgba(5,16,14,0.7); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity .3s; gap:4px; }
+        .insta-post:hover .insta-post-overlay { opacity:1; }
+        .post-likes { font-family:'Outfit',sans-serif; font-size:.72rem; color:var(--ivory); }
+        .p1{background:linear-gradient(135deg,#051c18,#1B5E50);}
+        .p2{background:linear-gradient(135deg,#0e2010,#1a4020);}
+        .p3{background:linear-gradient(135deg,#10180a,#243a10);}
+        .p4{background:linear-gradient(135deg,#0a1810,#143020);}
+        .p5{background:linear-gradient(135deg,#080a04,#162010);}
+        .p6{background:linear-gradient(135deg,#100e00,#2a2400);}
+        .p7{background:linear-gradient(135deg,#0a1208,#182810);}
+        .p8{background:linear-gradient(135deg,#0c1800,#1e3000);}
+        .p9{background:linear-gradient(135deg,#06100a,#102016);}
+        .insta-cta { text-align:center; padding:20px; background:rgba(255,255,255,0.02); border:1px dashed rgba(200,169,90,0.2); }
+        .insta-cta p { font-size:.9rem; color:rgba(244,237,216,0.5); margin-bottom:14px; font-style:italic; }
+
+        /* ── MONOLOGUE ── */
+        .mono-wrap {
+            background:linear-gradient(160deg,rgba(0,121,107,0.14),rgba(5,16,14,0.95));
+            border:1px solid rgba(38,198,162,0.3); padding:52px 56px; text-align:center;
+            position:relative; overflow:hidden;
+            clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
+        }
+        .mono-wrap::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--aqua),var(--antique),transparent); }
+        .mono-wrap::after { content:"◈"; position:absolute; bottom:-20px; right:30px; font-size:8rem; opacity:.04; color:var(--aqua); }
+        .mono-icon { font-size:2rem; margin-bottom:18px; display:block; }
+        .mono-text { font-family:'IM Fell English',serif; font-size:1.18rem; font-style:italic; line-height:2.1; color:rgba(244,237,216,0.88); position:relative; z-index:1; }
+
+        /* ── HERO INSTAGRAM BUTTON ── */
+        .hero-insta-badge {
+            display:inline-flex; align-items:center; gap:14px;
+            margin-top:36px;
+            padding:14px 28px;
+            background:linear-gradient(135deg,rgba(131,58,180,0.25),rgba(253,29,29,0.2),rgba(252,176,69,0.15));
+            border:1px solid rgba(252,176,69,0.45);
+            text-decoration:none;
+            clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+            transition:all .35s ease;
+            animation:fadeDown .8s 0.75s ease both;
+            position:relative; overflow:hidden;
+        }
+        .hero-insta-badge::before {
+            content:""; position:absolute; inset:0;
+            background:linear-gradient(135deg,rgba(131,58,180,0.15),rgba(253,29,29,0.15),rgba(252,176,69,0.1));
+            opacity:0; transition:opacity .35s;
+        }
+        .hero-insta-badge:hover { transform:translateY(-3px) scale(1.03); border-color:rgba(252,176,69,0.8); box-shadow:0 10px 32px rgba(253,29,29,0.25); }
+        .hero-insta-badge:hover::before { opacity:1; }
+        .hero-insta-logo {
+            width:36px; height:36px; flex-shrink:0;
+            background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+            display:flex; align-items:center; justify-content:center;
+            clip-path:polygon(12% 0%,88% 0%,100% 12%,100% 88%,88% 100%,12% 100%,0% 88%,0% 12%);
+        }
+        .hero-insta-text { display:flex; flex-direction:column; align-items:flex-start; gap:2px; z-index:1; }
+        .hero-insta-handle {
+            font-family:'Outfit',sans-serif; font-weight:600; font-size:.9rem;
+            color:var(--ivory); letter-spacing:.5px;
+        }
+        .hero-insta-sub {
+            font-family:'Outfit',sans-serif; font-size:.68rem; letter-spacing:1.5px;
+            text-transform:uppercase; color:rgba(244,237,216,0.5);
+        }
+        .hero-insta-arrow {
+            font-size:1.1rem; color:rgba(252,176,69,0.8); z-index:1;
+            transition:transform .3s;
+        }
+        .hero-insta-badge:hover .hero-insta-arrow { transform:translate(3px,-3px); }
+
+        /* ── ORNATE DIVIDER ── */
+        .orn-divider { text-align:center; padding:24px 0; opacity:.2; letter-spacing:14px; font-size:1rem; color:var(--antique); }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align:center; padding:52px 20px;
+            background:rgba(0,0,0,0.7); border-top:1px solid rgba(200,169,90,0.18);
+            font-family:'Outfit',sans-serif; font-size:.86rem;
+            color:rgba(244,237,216,0.42); line-height:2.4; position:relative; z-index:1;
+        }
+        footer .foot-icon { font-size:2rem; margin-bottom:12px; display:block; opacity:.5; }
+        footer .foot-name { font-family:'IM Fell English',serif; font-size:1.15rem; color:var(--gold); margin-bottom:6px; }
+        footer strong { color:var(--gold); }
+
+        @media(max-width:800px) {
+            .hero-content { padding:100px 24px 50px; }
+            .kacha-drama { grid-template-columns:1fr; }
+            .lineage { grid-template-columns:1fr; }
+            .lineage-center { display:none; }
+            .pull-quote { padding:36px 24px; }
+            .mono-wrap { padding:36px 24px; }
+            .insta-header { flex-direction:column; align-items:flex-start; }
+            nav a { font-size:.6rem; padding:5px 10px; }
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<div class="petal" style="left:10%;animation-duration:12s;animation-delay:0s;top:-20px;">🌸</div>
+<div class="petal" style="left:25%;animation-duration:15s;animation-delay:2s;top:-20px;">🌺</div>
+<div class="petal" style="left:55%;animation-duration:10s;animation-delay:5s;top:-20px;">🌸</div>
+<div class="petal" style="left:70%;animation-duration:13s;animation-delay:1s;top:-20px;">🌹</div>
+<div class="petal" style="left:85%;animation-duration:11s;animation-delay:7s;top:-20px;">🌸</div>
+<div class="petal" style="left:40%;animation-duration:16s;animation-delay:3s;top:-20px;">🌺</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero-section">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">Voices of the Mahabharata</div>
+        <h1 class="hero-name">Devayānī</h1>
+        <div class="hero-diacritic">Daughter of Shukracharya</div>
+        <p class="hero-tagline">
+            "A story of pride, power, passion — and the consequences that echo across dynasties."
+        </p>
+        <div class="hero-pills">
+            <span class="pill">Pride</span>
+            <span class="pill">Love</span>
+            <span class="pill">Betrayal</span>
+            <span class="pill">Consequence</span>
+            <span class="pill">Legacy</span>
+        </div>
+        <!-- Instagram Hero Badge -->
+        <a href="https://www.instagram.com/devayani_mahabharata?igsh=MXN6cG91eDZzajgzMg==" target="_blank" class="hero-insta-badge">
+            <div class="hero-insta-logo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
+                    <circle cx="17.5" cy="6.5" r="1.5" fill="white"/>
+                </svg>
+            </div>
+            <div class="hero-insta-text">
+                <div class="hero-insta-handle">@devayani_mahabharata</div>
+                <div class="hero-insta-sub">Follow her story on Instagram</div>
+            </div>
+            <div class="hero-insta-arrow">↗</div>
+        </a>
+
+        <div class="hero-scroll">
+            <span>Discover her story</span>
+            <span>↓</span>
+        </div>
+    </div>
+</section>
+
+<!-- ════ NAV ════ -->
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#kacha">Kacha & Love</a>
+    <a href="#humiliation">The Well</a>
+    <a href="#yayati">Marriage</a>
+    <a href="#betrayal">Betrayal</a>
+    <a href="#character">Character</a>
+    <a href="#legacy">Legacy</a>
+    <a href="#modern">Modern Lens</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#monologue">Monologue</a>
+</nav>
+
+<!-- ════ CONTENT ════ -->
+<main>
+<div class="wrap">
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" style="margin-top:50px">
+        <div class="ticker-label">Did You Know</div>
+        <div class="ticker-track">
+            <span class="ticker-item">Devayānī is one of the few women in the Mahabharata who actively shaped royal dynasties through her choices</span>
+            <span class="ticker-item">She is the grandmother of the Yadava lineage — making her an ancestor of Lord Krishna himself</span>
+            <span class="ticker-item">The curse between her and Kacha permanently altered her destiny — she could never marry a Brahmin</span>
+            <span class="ticker-item">Her father Shukracharya possessed the Mrita Sanjivani — the power to resurrect the dead</span>
+            <span class="ticker-item">Sharmishtha, who pushed her into the well, later became her husband's secret companion</span>
+            <span class="ticker-item">Her son Yadu's lineage leads directly to the birth of Lord Krishna and the Yadava clan</span>
+            <span class="ticker-item">She is described as extraordinarily beautiful, sharp-tongued, and fierce in protecting her pride</span>
+            <span class="ticker-item">Devayānī is one of the few women in the Mahabharata who actively shaped royal dynasties through her choices</span>
+            <span class="ticker-item">She is the grandmother of the Yadava lineage — making her an ancestor of Lord Krishna himself</span>
+            <span class="ticker-item">The curse between her and Kacha permanently altered her destiny — she could never marry a Brahmin</span>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <div id="intro" style="padding-top:50px"></div>
+    <span class="sec-tag">01 — Introduction</span>
+    <h2 class="sec-title">Who Was Devayānī?</h2>
+    <div class="sec-rule"></div>
+    <div class="card">
+        <p>Devayānī was the daughter of <em class="hl">Shukracharya</em>, the revered guru of the Asuras and master of the sacred Mṛta Sanjīvani mantra — the power to bring the dead back to life. Raised in an environment of wisdom, discipline, and immense spiritual authority, she grew into a woman of fierce pride and deep emotional intensity. Though she never wielded a weapon on any battlefield, her decisions influenced kings, reshaped dynasties, and ultimately seeded the lineages that would clash in the great Kurukshetra War. Her story is the Mahabharata's most intimate portrait of how <em class="rose">personal emotions</em> — love, humiliation, pride, and vengeance — can have consequences that outlast empires.</p>
+    </div>
+
+    <!-- KACHA AND LOVE -->
+    <div id="kacha"></div>
+    <span class="sec-tag">02 — Love, Devotion & Rejection</span>
+    <h2 class="sec-title">Devayānī and Kacha</h2>
+    <div class="sec-rule"></div>
+    <div class="card"><p><em class="hl">Kacha</em>, son of Brihaspati — the guru of the gods — came to Shukracharya's ashram seeking the sacred Mṛta Sanjīvani mantra. The Asuras, fearing this knowledge would shift the cosmic balance, killed him multiple times. Each time, Devayānī pleaded with her father to revive him. In one desperate act, the Asuras burned Kacha, dissolved his ashes into wine, and served it to Shukracharya. When Devayānī pleaded once more, Shukracharya discovered Kacha was inside his own body — he taught him the mantra, Kacha tore himself free, then revived his guru. But at the moment of his freedom and success, Kacha refused Devayānī's love proposal, citing that a guru's daughter is like a sister to the disciple.</p></div>
+    <div class="kacha-drama">
+        <div class="drama-panel love">
+            <span class="drama-icon">💜</span>
+            <div class="drama-label">Her Love</div>
+            <div class="drama-title">A Devotion Unacknowledged</div>
+            <div class="drama-body">Devayānī had admired Kacha from the beginning — his courage, his dedication, his willingness to die for knowledge. She saved his life multiple times. Her love was real, selfless, and constant. It was the first time she had ever given her heart completely.</div>
+            <div class="drama-curse">She believed love and sacrifice were enough. She had never been told they might not be.</div>
+        </div>
+        <div class="drama-panel rejection">
+            <span class="drama-icon">💔</span>
+            <div class="drama-label">The Rejection & The Curses</div>
+            <div class="drama-title">When Dharma Became a Weapon</div>
+            <div class="drama-body">Kacha cited dharma — a guru's daughter cannot be a wife to a disciple. Devastated, Devayānī cursed him that his Mṛta Sanjīvani knowledge would never work for him. Kacha countered: she would never marry a Brahmin. In one exchange of curses, both their destinies were permanently altered.</div>
+            <div class="drama-curse">The first wound was love. The second was pride. Both never fully healed.</div>
+        </div>
+    </div>
+
+    <!-- THE WELL -->
+    <div id="humiliation"></div>
+    <span class="sec-tag">03 — The Wound That Changed Everything</span>
+    <h2 class="sec-title">The Humiliation by Śarmiṣṭhā</h2>
+    <div class="sec-rule"></div>
+    <div class="card"><p>Devayānī and <em class="hl">Śarmiṣṭhā</em> — daughter of the powerful Asura king Vṛṣaparva — were companions, though always unequal in status. One day, bathing at a river, their garments were mixed up by the wind. Śarmiṣṭhā put on Devayānī's clothes. What followed was not simply a misunderstanding — it was a clash of identity, pride, and social hierarchy. Śarmiṣṭhā insulted Devayānī with the cruelty only a powerful person can show to one they consider beneath them, and <em class="rose">pushed her into a dry well</em>. This act of violence was not merely physical. It wounded something far deeper — Devayānī's sense of self, dignity, and her father's honour. She refused to leave the well even when offered help, until a king would come. That king was <em class="hl">Yayati</em>.</p></div>
+
+    <!-- MARRIAGE -->
+    <div id="yayati"></div>
+    <span class="sec-tag">04 — The Marriage</span>
+    <h2 class="sec-title">King Yayati & The Royal Life</h2>
+    <div class="sec-rule"></div>
+    <div class="story-arc">
+        <div class="arc-node">
+            <div class="arc-dot">👑</div>
+            <div class="arc-content">
+                <div class="arc-chapter">Rescue</div>
+                <div class="arc-title">The King Who Offered His Hand</div>
+                <div class="arc-body">King Yayati, passing by, heard Devayānī in the well and offered his hand to pull her out. In that gesture she saw fate — and declared that since he had touched her hand, he must marry her. A king bound by a moment of kindness.</div>
+            </div>
+        </div>
+        <div class="arc-node">
+            <div class="arc-dot">⚖️</div>
+            <div class="arc-content">
+                <div class="arc-chapter">The Condition</div>
+                <div class="arc-title">Shukracharya's Warning</div>
+                <div class="arc-body">Shukracharya agreed to the marriage — but with one iron condition: Yayati must never approach Śarmiṣṭhā. She was to come as a maid, as punishment for her act at the river. The condition felt like justice. It would prove to be the seed of future devastation.</div>
+            </div>
+        </div>
+        <div class="arc-node">
+            <div class="arc-dot">👶</div>
+            <div class="arc-content">
+                <div class="arc-chapter">Stability</div>
+                <div class="arc-title">Two Sons, A Queen's Life</div>
+                <div class="arc-body">For a time, Devayānī had everything — a powerful king, royal status, and two sons: <em class="hl">Yadu</em> and <em class="hl">Turvasu</em>. The wounds of rejection and humiliation seemed to have healed. The queen's life appeared to be her reward for enduring all she had.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BETRAYAL -->
+    <div id="betrayal"></div>
+    <span class="sec-tag">05 — The Betrayal & The Curse</span>
+    <h2 class="sec-title">When the Foundation Broke</h2>
+    <div class="sec-rule"></div>
+    <div class="card"><p>Śarmiṣṭhā, living as a maid in the palace, approached Yayati privately. She argued she too deserved to become a mother. Despite the explicit warning from Shukracharya, Yayati agreed. Śarmiṣṭhā bore three sons — <em class="hl">Druhyu, Anu, and Pūru</em>. When Devayānī discovered this, her world collapsed. The woman who had humiliated her was now entangled with her husband. The man she had trusted had broken the one sacred rule. She went to her father. Shukracharya, furious, cursed Yayati with <em class="rose">premature old age</em> — his youth and vitality vanished instantly.</p></div>
+
+    <!-- CONSEQUENCES CASCADE -->
+    <span class="sec-tag" style="margin-top:20px">— The Chain of Consequences</span>
+    <div class="cascade" style="margin-top:24px">
+        <div class="cascade-step">
+            <div class="cascade-connector">
+                <div class="cascade-ball">💔</div>
+                <div class="cascade-line"></div>
+            </div>
+            <div class="cascade-body">
+                <div class="cas-tag">The Discovery</div>
+                <div class="cas-title">Betrayal Uncovered</div>
+                <div class="cas-body">Devayānī discovers Śarmiṣṭhā's three sons fathered by Yayati. Her trust — already fragile from a lifetime of wounds — shatters completely.</div>
+            </div>
+        </div>
+        <div class="cascade-step">
+            <div class="cascade-connector">
+                <div class="cascade-ball">⚡</div>
+                <div class="cascade-line"></div>
+            </div>
+            <div class="cascade-body">
+                <div class="cas-tag">The Curse</div>
+                <div class="cas-title">Shukracharya's Wrath</div>
+                <div class="cas-body">Shukracharya curses Yayati with immediate old age. The powerful king's body withers. Youth — his greatest possession as a ruler — is stripped from him.</div>
+            </div>
+        </div>
+        <div class="cascade-step">
+            <div class="cascade-connector">
+                <div class="cascade-ball">🔄</div>
+                <div class="cascade-line"></div>
+            </div>
+            <div class="cascade-body">
+                <div class="cas-tag">The Exchange</div>
+                <div class="cas-title">A Father's Plea, A Son's Sacrifice</div>
+                <div class="cas-body">Yayati begs to exchange his old age with a son. Only Pūru agrees. Yayati regains his youth and spends years in worldly pleasure — before realising desire is never satisfied. He returns Pūru's youth and accepts old age with wisdom.</div>
+            </div>
+        </div>
+        <div class="cascade-step">
+            <div class="cascade-connector">
+                <div class="cascade-ball">🌳</div>
+            </div>
+            <div class="cascade-body">
+                <div class="cas-tag">The Dynasty</div>
+                <div class="cas-title">Lineages That Shaped History</div>
+                <div class="cas-body">Pūru becomes heir — founding the Kuru dynasty. Yadu is banished — his lineage becomes the Yadavas. Both rivers flow from the personal choices of one woman and one king.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARACTER ANALYSIS -->
+    <div id="character"></div>
+    <span class="sec-tag">06 — Character Analysis</span>
+    <h2 class="sec-title">Her Strengths & Her Shadows</h2>
+    <div class="sec-rule"></div>
+    <div class="duality-grid">
+        <div class="duality-card strength"><span class="dual-icon">💎</span><div class="dual-name">Strong-Willed</div><div class="dual-desc">She never bent to circumstance. When wronged, she acted. When humiliated, she demanded justice. Her will was ironclad even in grief.</div></div>
+        <div class="duality-card strength"><span class="dual-icon">❤️</span><div class="dual-name">Fiercely Loyal</div><div class="dual-desc">Her loyalty — to her father, to her idea of love, to her dignity — was total. She loved with her entire being and suffered entirely when betrayed.</div></div>
+        <div class="duality-card strength"><span class="dual-icon">🌟</span><div class="dual-name">Emotionally Intense</div><div class="dual-desc">She felt everything completely. Her love for Kacha, her rage at Śarmiṣṭhā, her grief at betrayal — nothing was performed. Everything was real.</div></div>
+        <div class="duality-card strength"><span class="dual-icon">👑</span><div class="dual-name">Dynastically Influential</div><div class="dual-desc">Without commanding armies, she shaped two of the most significant royal lineages in the Mahabharata through her choices and her father's interventions.</div></div>
+        <div class="duality-card weakness"><span class="dual-icon">🔥</span><div class="dual-name">Controlled by Pride</div><div class="dual-desc">Her pride was both her armor and her wound. It protected her identity but prevented reconciliation, forgiveness, and sometimes, wisdom.</div></div>
+        <div class="duality-card weakness"><span class="dual-icon">⚡</span><div class="dual-name">Reactive Under Pain</div><div class="dual-desc">When hurt, she struck back — with curses, with her father, with ultimatums. Her reactions were proportional to her pain, not always to her long-term good.</div></div>
+        <div class="duality-card weakness"><span class="dual-icon">🌊</span><div class="dual-name">Impulsive</div><div class="dual-desc">The decision to marry Yayati from the well was made in a moment of wounded pride. Decisions made from pain, not wisdom, often carry long consequences.</div></div>
+        <div class="duality-card weakness"><span class="dual-icon">💧</span><div class="dual-name">Emotionally Isolated</div><div class="dual-desc">Despite her power and status, she was ultimately alone in her grief. Those around her could not meet the depth of her feelings — and she never learned to ask for tenderness instead of justice.</div></div>
+    </div>
+
+    <!-- RELATIONSHIPS -->
+    <span class="sec-tag" style="margin-top:20px">— The People Who Shaped Her</span>
+    <div class="rel-grid" style="margin-top:24px">
+        <div class="rel-card"><span class="rel-emoji">🕉️</span><div class="rel-name">Shukracharya</div><div class="rel-role">Father & Protector</div><div class="rel-bond">The great guru of the Asuras. He revived Kacha at her insistence, punished her humiliators, and cursed Yayati on her behalf. His power was her greatest protection — and sometimes her greatest weapon.</div></div>
+        <div class="rel-card"><span class="rel-emoji">📿</span><div class="rel-name">Kacha</div><div class="rel-role">First Love, First Loss</div><div class="rel-bond">The man she loved completely and lost to dharma. The mutual curse they exchanged in heartbreak changed both their destinies. He was her first wound — and the one that never fully closed.</div></div>
+        <div class="rel-card"><span class="rel-emoji">👑</span><div class="rel-name">King Yayati</div><div class="rel-role">Husband & Betrayer</div><div class="rel-bond">She chose him from the well in a moment of pride. He gave her sons and status. Then he broke the one condition that held everything together — and she could not forgive it.</div></div>
+        <div class="rel-card"><span class="rel-emoji">⚔️</span><div class="rel-name">Śarmiṣṭhā</div><div class="rel-role">Rival & Shadow</div><div class="rel-bond">Her humiliator, who became her husband's secret love. The woman who pushed her into a well eventually bore three royal sons. Their rivalry is the Mahabharata's most painful study in unresolved injustice.</div></div>
+        <div class="rel-card"><span class="rel-emoji">🌿</span><div class="rel-name">Yadu & Turvasu</div><div class="rel-role">Her Sons</div><div class="rel-bond">Her legacy in blood. Yadu refused to take his father's old age — and was therefore barred from the throne. From his lineage came the Yadavas, and eventually, Lord Krishna himself.</div></div>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="pull-quote">
+        <blockquote>"She did not set out to shape history. She only tried to protect her pride, her love, and her dignity — and in doing so, she altered the destiny of two civilisations."</blockquote>
+        <cite>— On Devayānī, Adi Parva, Mahabharata</cite>
+    </div>
+
+    <!-- LEGACY -->
+    <div id="legacy"></div>
+    <span class="sec-tag">07 — Legacy & Lineage</span>
+    <h2 class="sec-title">The Two Rivers She Seeded</h2>
+    <div class="sec-rule"></div>
+    <div class="card"><p>Devayānī's personal story did not end with her grief. It <em class="hl">echoed forward through centuries</em>. Her son Yadu — banished from the throne — founded the Yadava dynasty. From that lineage, thousands of years later, was born <em class="hl">Lord Krishna</em> — the charioteer of the Mahabharata, the speaker of the Bhagavad Gita. From Pūru, Śarmiṣṭhā's son who accepted his father's old age, came the <em class="hl">Kuru dynasty</em> — the lineage of both the Pandavas and the Kauravas. The Mahabharata war itself was thus fought between descendants of these two branches. Two women's rivalry, one man's weakness, and one father's curse — these personal failures created the conditions for the greatest war in the epic.</p></div>
+    <div class="lineage">
+        <div class="lineage-branch lin-left">
+            <span class="lin-icon">🦚</span>
+            <div class="lin-name">Yadu</div>
+            <div class="lin-dynasty">Yadava Dynasty</div>
+            <div class="lin-desc">Devayānī's firstborn. Barred from the throne but founder of a great dynasty. His lineage, centuries later, produced <strong>Lord Krishna</strong> — the divine architect of the Mahabharata's resolution.</div>
+        </div>
+        <div class="lineage-center">
+            <span class="lin-mother">👸</span>
+            <div>Devayānī</div>
+            <div style="font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;opacity:.5">Mother of Two Dynasties</div>
+        </div>
+        <div class="lineage-branch lin-right">
+            <span class="lin-icon">⚔️</span>
+            <div class="lin-name">Pūru</div>
+            <div class="lin-dynasty">Kuru Dynasty</div>
+            <div class="lin-desc">Śarmiṣṭhā's son, who gave his youth to his father. He was made heir and founded the Kuru dynasty — the lineage of the <strong>Pandavas and Kauravas</strong> whose war forms the core of the Mahabharata.</div>
+        </div>
+    </div>
+
+    <!-- MODERN PARALLELS -->
+    <div id="modern"></div>
+    <span class="sec-tag">08 — Modern Lens</span>
+    <h2 class="sec-title">Her Story, Our World</h2>
+    <div class="sec-rule"></div>
+    <div class="par-grid">
+        <div class="par-card"><div class="par-then">💜 She loved Kacha completely — and was rejected through the language of duty and dharma</div><div class="par-arrow">↓</div><div class="par-now">💼 Women whose emotional contributions are dismissed with "professional boundaries" by those they trusted</div><div class="par-lesson">Lesson: Rejection hurts most when the rules used to justify it are real — but applied selectively.</div></div>
+        <div class="par-card"><div class="par-then">💔 Śarmiṣṭhā humiliated her publicly — and faced no consequence until power intervened</div><div class="par-arrow">↓</div><div class="par-now">🏛️ Workplace bullying that goes unpunished until a senior figure decides to act on the victim's behalf</div><div class="par-lesson">Lesson: Dignity should not depend on who your father is. But in practice, it often does.</div></div>
+        <div class="par-card"><div class="par-then">⚡ She cursed Yayati through her father rather than confronting the betrayal herself</div><div class="par-arrow">↓</div><div class="par-now">⚖️ Seeking institutional justice instead of direct resolution — sometimes necessary, sometimes escalatory</div><div class="par-lesson">Lesson: Anger is valid. How we channel it determines whether we heal or deepen the wound.</div></div>
+        <div class="par-card"><div class="par-then">🌊 Her impulsive marriage to Yayati from wounded pride led to lasting pain</div><div class="par-arrow">↓</div><div class="par-now">💍 Decisions made in emotional pain — rebound relationships, reactive choices — that carry long consequences</div><div class="par-lesson">Lesson: Decisions made to soothe a wound rarely heal it. They usually create new ones.</div></div>
+        <div class="par-card"><div class="par-then">👑 Her personal grief indirectly shaped two royal lineages and the Mahabharata war</div><div class="par-arrow">↓</div><div class="par-now">🌍 How the unresolved pain of one person — a parent, a leader — ripples through families and institutions for generations</div><div class="par-lesson">Lesson: Emotions are not private. They enter rooms, shape relationships, and outlive their owners.</div></div>
+        <div class="par-card"><div class="par-then">🔥 She was powerful, intense, and utterly human — and history reduced her to a footnote</div><div class="par-arrow">↓</div><div class="par-now">📖 Women whose emotional intelligence and decisive agency shaped history but were written out of the official story</div><div class="par-lesson">Lesson: The Mahabharata would not exist without her. Neither would Krishna. Remember her name.</div></div>
+    </div>
+
+    <!-- LESSONS -->
+    <span class="sec-tag" style="margin-top:20px">— Lessons from Her Life</span>
+    <div class="q-gallery" style="margin-top:24px">
+        <div class="q-card"><div class="q-text">"Emotional control is greater than any authority. She had authority — but not control."</div><div class="q-attr">First lesson</div></div>
+        <div class="q-card"><div class="q-text">"Pride without balance does not protect you. It isolates you."</div><div class="q-attr">Second lesson</div></div>
+        <div class="q-card"><div class="q-text">"Anger can shape destiny — but rarely in the direction you intended."</div><div class="q-attr">Third lesson</div></div>
+        <div class="q-card"><div class="q-text">"Personal decisions carry generational weight. Choose with that awareness."</div><div class="q-attr">Fourth lesson</div></div>
+        <div class="q-card"><div class="q-text">"The woman who was pushed into a well became the mother of two dynasties. Underestimate no one."</div><div class="q-attr">Fifth lesson</div></div>
+        <div class="q-card"><div class="q-text">"Mythology is not just about gods and wars. It is about feelings — and their consequences."</div><div class="q-attr">The deeper truth</div></div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div id="instagram"></div>
+    <span class="sec-tag" style="margin-top:60px">09 — Follow the Story</span>
+    <h2 class="sec-title">Devayānī on Instagram</h2>
+    <div class="sec-rule"></div>
+    <div class="insta-section">
+        <div class="insta-header">
+            <div class="insta-logo">📸</div>
+            <div class="insta-handle-wrap">
+                <div class="insta-handle"><span>@</span>devayani_mahabharata</div>
+                <div class="insta-desc">Character study posts · Story threads · Mythological deep dives · Art &amp; narrative</div>
+            </div>
+            <a href="https://www.instagram.com/devayani_mahabharata?igsh=MXN6cG91eDZzajgzMg==" target="_blank" class="insta-btn">
+                📱 View on Instagram
+            </a>
+        </div>
+
+        <!-- Simulated post grid -->
+        <div class="insta-posts-grid">
+            <div class="insta-post">
+                <div class="insta-post-bg p1">💜</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ Devayānī &amp; Kacha</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p2">🏹</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ The Rejection</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p3">🌸</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ Her Story</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p4">⚔️</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ vs Śarmiṣṭhā</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p5">🌺</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ The Marriage</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p6">👑</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ Queen of Hastinapura</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p7">💔</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ The Betrayal</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p8">⚡</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ Shukracharya's Curse</div></div>
+            </div>
+            <div class="insta-post">
+                <div class="insta-post-bg p9">🌿</div>
+                <div class="insta-post-overlay"><div class="post-likes">❤️ Her Legacy</div></div>
+            </div>
+        </div>
+
+        <div class="insta-cta">
+            <p>Follow <strong style="color:var(--rosegold)">@devayani_mahabharata</strong> for story posts, character breakdowns, and mythological art exploring her journey through the Mahabharata.</p>
+            <a href="https://www.instagram.com/devayani_mahabharata?igsh=MXN6cG91eDZzajgzMg==" target="_blank" class="insta-btn">
+                Open Instagram Page ↗
+            </a>
+        </div>
+    </div>
+
+    <!-- MONOLOGUE -->
+    <div id="monologue"></div>
+    <span class="sec-tag">10 — Her Voice</span>
+    <h2 class="sec-title">Creative Monologue</h2>
+    <div class="sec-rule"></div>
+    <div class="mono-wrap">
+        <span class="mono-icon">❀</span>
+        <div class="mono-text">
+            "I am Devayānī — daughter of the man who held death itself in his hands, and yet could not stop my heart from breaking. They called me proud. They called me impulsive. They were not wrong. But tell me — what would you have done when the man you loved used dharma as a door to close in your face? When the woman you called companion pushed you into a dry well and laughed? When your husband looked at your humiliator and chose desire over devotion? I did not start wars with armies. I started them with tears, with curses, and with the quiet power of a father who loved me enough to act. Perhaps that was my greatest strength — and perhaps it was my greatest blindness. I wanted justice when I should have wanted peace. I demanded acknowledgment when I should have sought healing. But hear me now: from my wounds came dynasties. From my sons came the world you still speak of. Lord Krishna walked this earth because I once loved and lost and chose and suffered. My name is Devayānī. I was not a goddess. I was fully, painfully, magnificently human — and that is why my story has never ended."
+        </div>
+    </div>
+
+    <div class="orn-divider">✦ ❀ ✦ ❀ ✦</div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <span class="foot-icon">❀</span>
+    <div class="foot-name">Sanjay Krishnaa S I</div>
+    <p><strong>Roll Number:</strong> CB.EN.U4CCE24043</p>
+    <p><strong>Character Chosen:</strong> Devayānī — Daughter of Shukracharya</p>
+    <p style="margin-top:8px;font-size:.75rem;opacity:.4;">Assignment: Voices of the Mahabharata &nbsp;|&nbsp; Amrita School of Engineering</p>
+</footer>
+
+</body>
+</html>
